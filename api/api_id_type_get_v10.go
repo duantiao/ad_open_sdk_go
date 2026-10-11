@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // IdTypeGetV10ApiService IdTypeGetV10Api service
@@ -41,7 +42,7 @@ func (r *ApiOpenApiV10IdTypeGetGetRequest) Extra(extra map[string]string) *ApiOp
 	return r
 }
 
-func (r *ApiOpenApiV10IdTypeGetGetRequest) Execute() (*IdTypeGetV10Response, *http.Response, error) {
+func (r *ApiOpenApiV10IdTypeGetGetRequest) Execute() (*models.IdTypeGetV10Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -75,12 +76,12 @@ func (a *IdTypeGetV10ApiService) Get(ctx context.Context) *ApiOpenApiV10IdTypeGe
 // Execute executes the request
 //
 //	@return IdTypeGetV10Response
-func (a *IdTypeGetV10ApiService) getExecute(r *ApiOpenApiV10IdTypeGetGetRequest) (*IdTypeGetV10Response, *http.Response, error) {
+func (a *IdTypeGetV10ApiService) getExecute(r *ApiOpenApiV10IdTypeGetGetRequest) (*models.IdTypeGetV10Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *IdTypeGetV10Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.IdTypeGetV10Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -90,7 +91,7 @@ func (a *IdTypeGetV10ApiService) getExecute(r *ApiOpenApiV10IdTypeGetGetRequest)
 	localVarPath := localBasePath + "/open_api/v1.0/id_type/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.entityId == nil {

@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // GoingGlobalRoiSuggestGetV30ApiService GoingGlobalRoiSuggestGetV30Api service
@@ -40,7 +41,7 @@ func (r *ApiOpenApiV30GoingGlobalRoiSuggestGetGetRequest) RoiGoal(roiGoal float6
 	return r
 }
 
-func (r *ApiOpenApiV30GoingGlobalRoiSuggestGetGetRequest) Execute() (*GoingGlobalRoiSuggestGetV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30GoingGlobalRoiSuggestGetGetRequest) Execute() (*models.GoingGlobalRoiSuggestGetV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -74,12 +75,12 @@ func (a *GoingGlobalRoiSuggestGetV30ApiService) Get(ctx context.Context) *ApiOpe
 // Execute executes the request
 //
 //	@return GoingGlobalRoiSuggestGetV30Response
-func (a *GoingGlobalRoiSuggestGetV30ApiService) getExecute(r *ApiOpenApiV30GoingGlobalRoiSuggestGetGetRequest) (*GoingGlobalRoiSuggestGetV30Response, *http.Response, error) {
+func (a *GoingGlobalRoiSuggestGetV30ApiService) getExecute(r *ApiOpenApiV30GoingGlobalRoiSuggestGetGetRequest) (*models.GoingGlobalRoiSuggestGetV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *GoingGlobalRoiSuggestGetV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.GoingGlobalRoiSuggestGetV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -89,7 +90,7 @@ func (a *GoingGlobalRoiSuggestGetV30ApiService) getExecute(r *ApiOpenApiV30Going
 	localVarPath := localBasePath + "/open_api/v3.0/going_global_roi_suggest/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserId == nil {
