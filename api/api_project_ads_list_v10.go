@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ProjectAdsListV10ApiService ProjectAdsListV10Api service
@@ -41,7 +42,7 @@ func (r *ApiOpenApiV10ProjectAdsListGetRequest) CdpProjectId(cdpProjectId int64)
 	return r
 }
 
-func (r *ApiOpenApiV10ProjectAdsListGetRequest) Execute() (*ProjectAdsListV10Response, *http.Response, error) {
+func (r *ApiOpenApiV10ProjectAdsListGetRequest) Execute() (*models.ProjectAdsListV10Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -75,12 +76,12 @@ func (a *ProjectAdsListV10ApiService) Get(ctx context.Context) *ApiOpenApiV10Pro
 // Execute executes the request
 //
 //	@return ProjectAdsListV10Response
-func (a *ProjectAdsListV10ApiService) getExecute(r *ApiOpenApiV10ProjectAdsListGetRequest) (*ProjectAdsListV10Response, *http.Response, error) {
+func (a *ProjectAdsListV10ApiService) getExecute(r *ApiOpenApiV10ProjectAdsListGetRequest) (*models.ProjectAdsListV10Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ProjectAdsListV10Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ProjectAdsListV10Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -90,7 +91,7 @@ func (a *ProjectAdsListV10ApiService) getExecute(r *ApiOpenApiV10ProjectAdsListG
 	localVarPath := localBasePath + "/open_api/v1.0/project_ads/list/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserId == nil {
