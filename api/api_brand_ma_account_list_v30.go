@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // BrandMaAccountListV30ApiService BrandMaAccountListV30Api service
@@ -55,7 +56,7 @@ func (r *ApiOpenApiV30BrandMaAccountListGetRequest) WithPublicAuthInfo(withPubli
 	return r
 }
 
-func (r *ApiOpenApiV30BrandMaAccountListGetRequest) Execute() (*BrandMaAccountListV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30BrandMaAccountListGetRequest) Execute() (*models.BrandMaAccountListV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -89,12 +90,12 @@ func (a *BrandMaAccountListV30ApiService) Get(ctx context.Context) *ApiOpenApiV3
 // Execute executes the request
 //
 //	@return BrandMaAccountListV30Response
-func (a *BrandMaAccountListV30ApiService) getExecute(r *ApiOpenApiV30BrandMaAccountListGetRequest) (*BrandMaAccountListV30Response, *http.Response, error) {
+func (a *BrandMaAccountListV30ApiService) getExecute(r *ApiOpenApiV30BrandMaAccountListGetRequest) (*models.BrandMaAccountListV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *BrandMaAccountListV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.BrandMaAccountListV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -104,7 +105,7 @@ func (a *BrandMaAccountListV30ApiService) getExecute(r *ApiOpenApiV30BrandMaAcco
 	localVarPath := localBasePath + "/open_api/v3.0/brand/ma/account/list/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserIds == nil {
