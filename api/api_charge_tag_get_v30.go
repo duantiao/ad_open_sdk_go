@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ChargeTagGetV30ApiService ChargeTagGetV30Api service
@@ -54,7 +55,7 @@ func (r *ApiOpenApiV30ChargeTagGetGetRequest) WalletId(walletId int64) *ApiOpenA
 	return r
 }
 
-func (r *ApiOpenApiV30ChargeTagGetGetRequest) Execute() (*ChargeTagGetV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30ChargeTagGetGetRequest) Execute() (*models.ChargeTagGetV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -88,12 +89,12 @@ func (a *ChargeTagGetV30ApiService) Get(ctx context.Context) *ApiOpenApiV30Charg
 // Execute executes the request
 //
 //	@return ChargeTagGetV30Response
-func (a *ChargeTagGetV30ApiService) getExecute(r *ApiOpenApiV30ChargeTagGetGetRequest) (*ChargeTagGetV30Response, *http.Response, error) {
+func (a *ChargeTagGetV30ApiService) getExecute(r *ApiOpenApiV30ChargeTagGetGetRequest) (*models.ChargeTagGetV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ChargeTagGetV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ChargeTagGetV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -103,7 +104,7 @@ func (a *ChargeTagGetV30ApiService) getExecute(r *ApiOpenApiV30ChargeTagGetGetRe
 	localVarPath := localBasePath + "/open_api/v3.0/charge_tag/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserId == nil {

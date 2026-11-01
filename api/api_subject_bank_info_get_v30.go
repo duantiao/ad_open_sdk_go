@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // SubjectBankInfoGetV30ApiService SubjectBankInfoGetV30Api service
@@ -54,7 +55,7 @@ func (r *ApiOpenApiV30SubjectBankInfoGetGetRequest) Platform(platform int64) *Ap
 	return r
 }
 
-func (r *ApiOpenApiV30SubjectBankInfoGetGetRequest) Execute() (*SubjectBankInfoGetV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30SubjectBankInfoGetGetRequest) Execute() (*models.SubjectBankInfoGetV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -88,12 +89,12 @@ func (a *SubjectBankInfoGetV30ApiService) Get(ctx context.Context) *ApiOpenApiV3
 // Execute executes the request
 //
 //	@return SubjectBankInfoGetV30Response
-func (a *SubjectBankInfoGetV30ApiService) getExecute(r *ApiOpenApiV30SubjectBankInfoGetGetRequest) (*SubjectBankInfoGetV30Response, *http.Response, error) {
+func (a *SubjectBankInfoGetV30ApiService) getExecute(r *ApiOpenApiV30SubjectBankInfoGetGetRequest) (*models.SubjectBankInfoGetV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *SubjectBankInfoGetV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.SubjectBankInfoGetV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -103,7 +104,7 @@ func (a *SubjectBankInfoGetV30ApiService) getExecute(r *ApiOpenApiV30SubjectBank
 	localVarPath := localBasePath + "/open_api/v3.0/subject_bank_info/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserId == nil {

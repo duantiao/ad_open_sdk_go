@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ProjectDeliveryUpdateV10ApiService ProjectDeliveryUpdateV10Api service
@@ -25,15 +26,15 @@ type ProjectDeliveryUpdateV10ApiService service
 type ApiOpenApiV10ProjectDeliveryUpdatePostRequest struct {
 	ctx                             context.Context
 	ApiService                      *ProjectDeliveryUpdateV10ApiService
-	projectDeliveryUpdateV10Request *ProjectDeliveryUpdateV10Request
+	projectDeliveryUpdateV10Request *models.ProjectDeliveryUpdateV10Request
 }
 
-func (r *ApiOpenApiV10ProjectDeliveryUpdatePostRequest) ProjectDeliveryUpdateV10Request(projectDeliveryUpdateV10Request ProjectDeliveryUpdateV10Request) *ApiOpenApiV10ProjectDeliveryUpdatePostRequest {
+func (r *ApiOpenApiV10ProjectDeliveryUpdatePostRequest) ProjectDeliveryUpdateV10Request(projectDeliveryUpdateV10Request models.ProjectDeliveryUpdateV10Request) *ApiOpenApiV10ProjectDeliveryUpdatePostRequest {
 	r.projectDeliveryUpdateV10Request = &projectDeliveryUpdateV10Request
 	return r
 }
 
-func (r *ApiOpenApiV10ProjectDeliveryUpdatePostRequest) Execute() (*ProjectDeliveryUpdateV10Response, *http.Response, error) {
+func (r *ApiOpenApiV10ProjectDeliveryUpdatePostRequest) Execute() (*models.ProjectDeliveryUpdateV10Response, *http.Response, error) {
 	return r.ApiService.postExecute(r)
 }
 
@@ -67,12 +68,12 @@ func (a *ProjectDeliveryUpdateV10ApiService) Post(ctx context.Context) *ApiOpenA
 // Execute executes the request
 //
 //	@return ProjectDeliveryUpdateV10Response
-func (a *ProjectDeliveryUpdateV10ApiService) postExecute(r *ApiOpenApiV10ProjectDeliveryUpdatePostRequest) (*ProjectDeliveryUpdateV10Response, *http.Response, error) {
+func (a *ProjectDeliveryUpdateV10ApiService) postExecute(r *ApiOpenApiV10ProjectDeliveryUpdatePostRequest) (*models.ProjectDeliveryUpdateV10Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ProjectDeliveryUpdateV10Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ProjectDeliveryUpdateV10Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -82,7 +83,7 @@ func (a *ProjectDeliveryUpdateV10ApiService) postExecute(r *ApiOpenApiV10Project
 	localVarPath := localBasePath + "/open_api/v1.0/project_delivery/update/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
