@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // BrandMaOrderListV30ApiService BrandMaOrderListV30Api service
@@ -32,7 +33,7 @@ type ApiOpenApiV30BrandMaOrderListGetRequest struct {
 	auditStatus    *[]int64
 	startTime      *string
 	endTime        *string
-	page           *BrandMaOrderListV30Page
+	page           *models.BrandMaOrderListV30Page
 	appOrigin      *int64
 	gdSendType     *int64
 	advancedOption *int64
@@ -81,7 +82,7 @@ func (r *ApiOpenApiV30BrandMaOrderListGetRequest) EndTime(endTime string) *ApiOp
 }
 
 // 分页参数
-func (r *ApiOpenApiV30BrandMaOrderListGetRequest) Page(page BrandMaOrderListV30Page) *ApiOpenApiV30BrandMaOrderListGetRequest {
+func (r *ApiOpenApiV30BrandMaOrderListGetRequest) Page(page models.BrandMaOrderListV30Page) *ApiOpenApiV30BrandMaOrderListGetRequest {
 	r.page = &page
 	return r
 }
@@ -104,7 +105,7 @@ func (r *ApiOpenApiV30BrandMaOrderListGetRequest) AdvancedOption(advancedOption 
 	return r
 }
 
-func (r *ApiOpenApiV30BrandMaOrderListGetRequest) Execute() (*BrandMaOrderListV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30BrandMaOrderListGetRequest) Execute() (*models.BrandMaOrderListV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -138,12 +139,12 @@ func (a *BrandMaOrderListV30ApiService) Get(ctx context.Context) *ApiOpenApiV30B
 // Execute executes the request
 //
 //	@return BrandMaOrderListV30Response
-func (a *BrandMaOrderListV30ApiService) getExecute(r *ApiOpenApiV30BrandMaOrderListGetRequest) (*BrandMaOrderListV30Response, *http.Response, error) {
+func (a *BrandMaOrderListV30ApiService) getExecute(r *ApiOpenApiV30BrandMaOrderListGetRequest) (*models.BrandMaOrderListV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *BrandMaOrderListV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.BrandMaOrderListV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -153,7 +154,7 @@ func (a *BrandMaOrderListV30ApiService) getExecute(r *ApiOpenApiV30BrandMaOrderL
 	localVarPath := localBasePath + "/open_api/v3.0/brand/ma/order/list/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserIds == nil {

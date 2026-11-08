@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // EbpAdvertiserAllListV30ApiService EbpAdvertiserAllListV30Api service
@@ -26,8 +27,8 @@ type ApiOpenApiV30EbpAdvertiserAllListGetRequest struct {
 	ctx                      context.Context
 	ApiService               *EbpAdvertiserAllListV30ApiService
 	enterpriseOrganizationId *int64
-	accountType              *EbpAdvertiserAllListV30AccountType
-	queryType                *EbpAdvertiserAllListV30QueryType
+	accountType              *models.EbpAdvertiserAllListV30AccountType
+	queryType                *models.EbpAdvertiserAllListV30QueryType
 	isActive                 *bool
 	cursor                   *string
 }
@@ -39,13 +40,13 @@ func (r *ApiOpenApiV30EbpAdvertiserAllListGetRequest) EnterpriseOrganizationId(e
 }
 
 // 查询的账户类型
-func (r *ApiOpenApiV30EbpAdvertiserAllListGetRequest) AccountType(accountType EbpAdvertiserAllListV30AccountType) *ApiOpenApiV30EbpAdvertiserAllListGetRequest {
+func (r *ApiOpenApiV30EbpAdvertiserAllListGetRequest) AccountType(accountType models.EbpAdvertiserAllListV30AccountType) *ApiOpenApiV30EbpAdvertiserAllListGetRequest {
 	r.accountType = &accountType
 	return r
 }
 
 // 默认为查节点直连绑定账户
-func (r *ApiOpenApiV30EbpAdvertiserAllListGetRequest) QueryType(queryType EbpAdvertiserAllListV30QueryType) *ApiOpenApiV30EbpAdvertiserAllListGetRequest {
+func (r *ApiOpenApiV30EbpAdvertiserAllListGetRequest) QueryType(queryType models.EbpAdvertiserAllListV30QueryType) *ApiOpenApiV30EbpAdvertiserAllListGetRequest {
 	r.queryType = &queryType
 	return r
 }
@@ -62,7 +63,7 @@ func (r *ApiOpenApiV30EbpAdvertiserAllListGetRequest) Cursor(cursor string) *Api
 	return r
 }
 
-func (r *ApiOpenApiV30EbpAdvertiserAllListGetRequest) Execute() (*EbpAdvertiserAllListV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30EbpAdvertiserAllListGetRequest) Execute() (*models.EbpAdvertiserAllListV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -96,12 +97,12 @@ func (a *EbpAdvertiserAllListV30ApiService) Get(ctx context.Context) *ApiOpenApi
 // Execute executes the request
 //
 //	@return EbpAdvertiserAllListV30Response
-func (a *EbpAdvertiserAllListV30ApiService) getExecute(r *ApiOpenApiV30EbpAdvertiserAllListGetRequest) (*EbpAdvertiserAllListV30Response, *http.Response, error) {
+func (a *EbpAdvertiserAllListV30ApiService) getExecute(r *ApiOpenApiV30EbpAdvertiserAllListGetRequest) (*models.EbpAdvertiserAllListV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *EbpAdvertiserAllListV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.EbpAdvertiserAllListV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -111,7 +112,7 @@ func (a *EbpAdvertiserAllListV30ApiService) getExecute(r *ApiOpenApiV30EbpAdvert
 	localVarPath := localBasePath + "/open_api/v3.0/ebp/advertiser_all/list/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.enterpriseOrganizationId == nil {

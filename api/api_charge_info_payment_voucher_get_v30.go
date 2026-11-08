@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ChargeInfoPaymentVoucherGetV30ApiService ChargeInfoPaymentVoucherGetV30Api service
@@ -75,7 +76,7 @@ func (r *ApiOpenApiV30ChargeInfoPaymentVoucherGetGetRequest) PayAmount(payAmount
 	return r
 }
 
-func (r *ApiOpenApiV30ChargeInfoPaymentVoucherGetGetRequest) Execute() (*ChargeInfoPaymentVoucherGetV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30ChargeInfoPaymentVoucherGetGetRequest) Execute() (*models.ChargeInfoPaymentVoucherGetV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -109,12 +110,12 @@ func (a *ChargeInfoPaymentVoucherGetV30ApiService) Get(ctx context.Context) *Api
 // Execute executes the request
 //
 //	@return ChargeInfoPaymentVoucherGetV30Response
-func (a *ChargeInfoPaymentVoucherGetV30ApiService) getExecute(r *ApiOpenApiV30ChargeInfoPaymentVoucherGetGetRequest) (*ChargeInfoPaymentVoucherGetV30Response, *http.Response, error) {
+func (a *ChargeInfoPaymentVoucherGetV30ApiService) getExecute(r *ApiOpenApiV30ChargeInfoPaymentVoucherGetGetRequest) (*models.ChargeInfoPaymentVoucherGetV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ChargeInfoPaymentVoucherGetV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ChargeInfoPaymentVoucherGetV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -124,7 +125,7 @@ func (a *ChargeInfoPaymentVoucherGetV30ApiService) getExecute(r *ApiOpenApiV30Ch
 	localVarPath := localBasePath + "/open_api/v3.0/charge_info_payment_voucher/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserId == nil {
