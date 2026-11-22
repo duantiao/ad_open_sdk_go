@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // PaycntStopDecisionGetV10ApiService PaycntStopDecisionGetV10Api service
@@ -41,7 +42,7 @@ func (r *ApiOpenApiV10PaycntStopDecisionGetGetRequest) CdpProjectId(cdpProjectId
 	return r
 }
 
-func (r *ApiOpenApiV10PaycntStopDecisionGetGetRequest) Execute() (*PaycntStopDecisionGetV10Response, *http.Response, error) {
+func (r *ApiOpenApiV10PaycntStopDecisionGetGetRequest) Execute() (*models.PaycntStopDecisionGetV10Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -77,12 +78,12 @@ func (a *PaycntStopDecisionGetV10ApiService) Get(ctx context.Context) *ApiOpenAp
 // Execute executes the request
 //
 //	@return PaycntStopDecisionGetV10Response
-func (a *PaycntStopDecisionGetV10ApiService) getExecute(r *ApiOpenApiV10PaycntStopDecisionGetGetRequest) (*PaycntStopDecisionGetV10Response, *http.Response, error) {
+func (a *PaycntStopDecisionGetV10ApiService) getExecute(r *ApiOpenApiV10PaycntStopDecisionGetGetRequest) (*models.PaycntStopDecisionGetV10Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *PaycntStopDecisionGetV10Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.PaycntStopDecisionGetV10Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -92,7 +93,7 @@ func (a *PaycntStopDecisionGetV10ApiService) getExecute(r *ApiOpenApiV10PaycntSt
 	localVarPath := localBasePath + "/open_api/v1.0/paycnt_stop_decision/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserId == nil {

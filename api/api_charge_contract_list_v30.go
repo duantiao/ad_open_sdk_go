@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ChargeContractListV30ApiService ChargeContractListV30Api service
@@ -69,7 +70,7 @@ func (r *ApiOpenApiV30ChargeContractListGetRequest) CustomerId(customerId int64)
 	return r
 }
 
-func (r *ApiOpenApiV30ChargeContractListGetRequest) Execute() (*ChargeContractListV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30ChargeContractListGetRequest) Execute() (*models.ChargeContractListV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -103,12 +104,12 @@ func (a *ChargeContractListV30ApiService) Get(ctx context.Context) *ApiOpenApiV3
 // Execute executes the request
 //
 //	@return ChargeContractListV30Response
-func (a *ChargeContractListV30ApiService) getExecute(r *ApiOpenApiV30ChargeContractListGetRequest) (*ChargeContractListV30Response, *http.Response, error) {
+func (a *ChargeContractListV30ApiService) getExecute(r *ApiOpenApiV30ChargeContractListGetRequest) (*models.ChargeContractListV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ChargeContractListV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ChargeContractListV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -118,7 +119,7 @@ func (a *ChargeContractListV30ApiService) getExecute(r *ApiOpenApiV30ChargeContr
 	localVarPath := localBasePath + "/open_api/v3.0/charge_contract/list/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.accountId == nil {

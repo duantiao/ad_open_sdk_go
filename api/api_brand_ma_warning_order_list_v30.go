@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // BrandMaWarningOrderListV30ApiService BrandMaWarningOrderListV30Api service
@@ -48,7 +49,7 @@ func (r *ApiOpenApiV30BrandMaWarningOrderListGetRequest) EndTime(endTime string)
 	return r
 }
 
-func (r *ApiOpenApiV30BrandMaWarningOrderListGetRequest) Execute() (*BrandMaWarningOrderListV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30BrandMaWarningOrderListGetRequest) Execute() (*models.BrandMaWarningOrderListV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -82,12 +83,12 @@ func (a *BrandMaWarningOrderListV30ApiService) Get(ctx context.Context) *ApiOpen
 // Execute executes the request
 //
 //	@return BrandMaWarningOrderListV30Response
-func (a *BrandMaWarningOrderListV30ApiService) getExecute(r *ApiOpenApiV30BrandMaWarningOrderListGetRequest) (*BrandMaWarningOrderListV30Response, *http.Response, error) {
+func (a *BrandMaWarningOrderListV30ApiService) getExecute(r *ApiOpenApiV30BrandMaWarningOrderListGetRequest) (*models.BrandMaWarningOrderListV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *BrandMaWarningOrderListV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.BrandMaWarningOrderListV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -97,7 +98,7 @@ func (a *BrandMaWarningOrderListV30ApiService) getExecute(r *ApiOpenApiV30BrandM
 	localVarPath := localBasePath + "/open_api/v3.0/brand/ma/warning_order/list/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserIds == nil {

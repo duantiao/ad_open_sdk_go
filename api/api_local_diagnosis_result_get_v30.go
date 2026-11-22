@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // LocalDiagnosisResultGetV30ApiService LocalDiagnosisResultGetV30Api service
@@ -47,7 +48,7 @@ func (r *ApiOpenApiV30LocalDiagnosisResultGetGetRequest) Query(query string) *Ap
 	return r
 }
 
-func (r *ApiOpenApiV30LocalDiagnosisResultGetGetRequest) Execute() (*LocalDiagnosisResultGetV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30LocalDiagnosisResultGetGetRequest) Execute() (*models.LocalDiagnosisResultGetV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -81,12 +82,12 @@ func (a *LocalDiagnosisResultGetV30ApiService) Get(ctx context.Context) *ApiOpen
 // Execute executes the request
 //
 //	@return LocalDiagnosisResultGetV30Response
-func (a *LocalDiagnosisResultGetV30ApiService) getExecute(r *ApiOpenApiV30LocalDiagnosisResultGetGetRequest) (*LocalDiagnosisResultGetV30Response, *http.Response, error) {
+func (a *LocalDiagnosisResultGetV30ApiService) getExecute(r *ApiOpenApiV30LocalDiagnosisResultGetGetRequest) (*models.LocalDiagnosisResultGetV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *LocalDiagnosisResultGetV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.LocalDiagnosisResultGetV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -96,7 +97,7 @@ func (a *LocalDiagnosisResultGetV30ApiService) getExecute(r *ApiOpenApiV30LocalD
 	localVarPath := localBasePath + "/open_api/v3.0/local/diagnosis_result/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.localAccountId == nil {
