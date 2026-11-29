@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // AdvertiserGoingGlobalBudgetUpdateV2ApiService AdvertiserGoingGlobalBudgetUpdateV2Api service
@@ -25,15 +26,15 @@ type AdvertiserGoingGlobalBudgetUpdateV2ApiService service
 type ApiOpenApi2AdvertiserGoingGlobalBudgetUpdatePostRequest struct {
 	ctx                                        context.Context
 	ApiService                                 *AdvertiserGoingGlobalBudgetUpdateV2ApiService
-	advertiserGoingGlobalBudgetUpdateV2Request *AdvertiserGoingGlobalBudgetUpdateV2Request
+	advertiserGoingGlobalBudgetUpdateV2Request *models.AdvertiserGoingGlobalBudgetUpdateV2Request
 }
 
-func (r *ApiOpenApi2AdvertiserGoingGlobalBudgetUpdatePostRequest) AdvertiserGoingGlobalBudgetUpdateV2Request(advertiserGoingGlobalBudgetUpdateV2Request AdvertiserGoingGlobalBudgetUpdateV2Request) *ApiOpenApi2AdvertiserGoingGlobalBudgetUpdatePostRequest {
+func (r *ApiOpenApi2AdvertiserGoingGlobalBudgetUpdatePostRequest) AdvertiserGoingGlobalBudgetUpdateV2Request(advertiserGoingGlobalBudgetUpdateV2Request models.AdvertiserGoingGlobalBudgetUpdateV2Request) *ApiOpenApi2AdvertiserGoingGlobalBudgetUpdatePostRequest {
 	r.advertiserGoingGlobalBudgetUpdateV2Request = &advertiserGoingGlobalBudgetUpdateV2Request
 	return r
 }
 
-func (r *ApiOpenApi2AdvertiserGoingGlobalBudgetUpdatePostRequest) Execute() (*AdvertiserGoingGlobalBudgetUpdateV2Response, *http.Response, error) {
+func (r *ApiOpenApi2AdvertiserGoingGlobalBudgetUpdatePostRequest) Execute() (*models.AdvertiserGoingGlobalBudgetUpdateV2Response, *http.Response, error) {
 	return r.ApiService.postExecute(r)
 }
 
@@ -67,12 +68,12 @@ func (a *AdvertiserGoingGlobalBudgetUpdateV2ApiService) Post(ctx context.Context
 // Execute executes the request
 //
 //	@return AdvertiserGoingGlobalBudgetUpdateV2Response
-func (a *AdvertiserGoingGlobalBudgetUpdateV2ApiService) postExecute(r *ApiOpenApi2AdvertiserGoingGlobalBudgetUpdatePostRequest) (*AdvertiserGoingGlobalBudgetUpdateV2Response, *http.Response, error) {
+func (a *AdvertiserGoingGlobalBudgetUpdateV2ApiService) postExecute(r *ApiOpenApi2AdvertiserGoingGlobalBudgetUpdatePostRequest) (*models.AdvertiserGoingGlobalBudgetUpdateV2Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *AdvertiserGoingGlobalBudgetUpdateV2Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.AdvertiserGoingGlobalBudgetUpdateV2Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -82,7 +83,7 @@ func (a *AdvertiserGoingGlobalBudgetUpdateV2ApiService) postExecute(r *ApiOpenAp
 	localVarPath := localBasePath + "/open_api/2/advertiser/going_global_budget/update/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

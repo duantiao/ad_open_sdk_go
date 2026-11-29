@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // GoingGlobalUpdateV30ApiService GoingGlobalUpdateV30Api service
@@ -25,15 +26,15 @@ type GoingGlobalUpdateV30ApiService service
 type ApiOpenApiV30GoingGlobalUpdatePostRequest struct {
 	ctx                         context.Context
 	ApiService                  *GoingGlobalUpdateV30ApiService
-	goingGlobalUpdateV30Request *GoingGlobalUpdateV30Request
+	goingGlobalUpdateV30Request *models.GoingGlobalUpdateV30Request
 }
 
-func (r *ApiOpenApiV30GoingGlobalUpdatePostRequest) GoingGlobalUpdateV30Request(goingGlobalUpdateV30Request GoingGlobalUpdateV30Request) *ApiOpenApiV30GoingGlobalUpdatePostRequest {
+func (r *ApiOpenApiV30GoingGlobalUpdatePostRequest) GoingGlobalUpdateV30Request(goingGlobalUpdateV30Request models.GoingGlobalUpdateV30Request) *ApiOpenApiV30GoingGlobalUpdatePostRequest {
 	r.goingGlobalUpdateV30Request = &goingGlobalUpdateV30Request
 	return r
 }
 
-func (r *ApiOpenApiV30GoingGlobalUpdatePostRequest) Execute() (*GoingGlobalUpdateV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30GoingGlobalUpdatePostRequest) Execute() (*models.GoingGlobalUpdateV30Response, *http.Response, error) {
 	return r.ApiService.postExecute(r)
 }
 
@@ -67,12 +68,12 @@ func (a *GoingGlobalUpdateV30ApiService) Post(ctx context.Context) *ApiOpenApiV3
 // Execute executes the request
 //
 //	@return GoingGlobalUpdateV30Response
-func (a *GoingGlobalUpdateV30ApiService) postExecute(r *ApiOpenApiV30GoingGlobalUpdatePostRequest) (*GoingGlobalUpdateV30Response, *http.Response, error) {
+func (a *GoingGlobalUpdateV30ApiService) postExecute(r *ApiOpenApiV30GoingGlobalUpdatePostRequest) (*models.GoingGlobalUpdateV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *GoingGlobalUpdateV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.GoingGlobalUpdateV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -82,7 +83,7 @@ func (a *GoingGlobalUpdateV30ApiService) postExecute(r *ApiOpenApiV30GoingGlobal
 	localVarPath := localBasePath + "/open_api/v3.0/going_global/update/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

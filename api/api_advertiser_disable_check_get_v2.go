@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // AdvertiserDisableCheckGetV2ApiService AdvertiserDisableCheckGetV2Api service
@@ -34,7 +35,7 @@ func (r *ApiOpenApi2AdvertiserDisableCheckGetGetRequest) AdvertiserIds(advertise
 	return r
 }
 
-func (r *ApiOpenApi2AdvertiserDisableCheckGetGetRequest) Execute() (*AdvertiserDisableCheckGetV2Response, *http.Response, error) {
+func (r *ApiOpenApi2AdvertiserDisableCheckGetGetRequest) Execute() (*models.AdvertiserDisableCheckGetV2Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -68,12 +69,12 @@ func (a *AdvertiserDisableCheckGetV2ApiService) Get(ctx context.Context) *ApiOpe
 // Execute executes the request
 //
 //	@return AdvertiserDisableCheckGetV2Response
-func (a *AdvertiserDisableCheckGetV2ApiService) getExecute(r *ApiOpenApi2AdvertiserDisableCheckGetGetRequest) (*AdvertiserDisableCheckGetV2Response, *http.Response, error) {
+func (a *AdvertiserDisableCheckGetV2ApiService) getExecute(r *ApiOpenApi2AdvertiserDisableCheckGetGetRequest) (*models.AdvertiserDisableCheckGetV2Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *AdvertiserDisableCheckGetV2Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.AdvertiserDisableCheckGetV2Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -83,7 +84,7 @@ func (a *AdvertiserDisableCheckGetV2ApiService) getExecute(r *ApiOpenApi2Adverti
 	localVarPath := localBasePath + "/open_api/2/advertiser/disable/check/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserIds == nil {

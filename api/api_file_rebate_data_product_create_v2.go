@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // FileRebateDataProductCreateV2ApiService FileRebateDataProductCreateV2Api service
@@ -25,15 +26,15 @@ type FileRebateDataProductCreateV2ApiService service
 type ApiOpenApi2FileRebateDataProductCreatePostRequest struct {
 	ctx                                  context.Context
 	ApiService                           *FileRebateDataProductCreateV2ApiService
-	fileRebateDataProductCreateV2Request *FileRebateDataProductCreateV2Request
+	fileRebateDataProductCreateV2Request *models.FileRebateDataProductCreateV2Request
 }
 
-func (r *ApiOpenApi2FileRebateDataProductCreatePostRequest) FileRebateDataProductCreateV2Request(fileRebateDataProductCreateV2Request FileRebateDataProductCreateV2Request) *ApiOpenApi2FileRebateDataProductCreatePostRequest {
+func (r *ApiOpenApi2FileRebateDataProductCreatePostRequest) FileRebateDataProductCreateV2Request(fileRebateDataProductCreateV2Request models.FileRebateDataProductCreateV2Request) *ApiOpenApi2FileRebateDataProductCreatePostRequest {
 	r.fileRebateDataProductCreateV2Request = &fileRebateDataProductCreateV2Request
 	return r
 }
 
-func (r *ApiOpenApi2FileRebateDataProductCreatePostRequest) Execute() (*FileRebateDataProductCreateV2Response, *http.Response, error) {
+func (r *ApiOpenApi2FileRebateDataProductCreatePostRequest) Execute() (*models.FileRebateDataProductCreateV2Response, *http.Response, error) {
 	return r.ApiService.postExecute(r)
 }
 
@@ -67,12 +68,12 @@ func (a *FileRebateDataProductCreateV2ApiService) Post(ctx context.Context) *Api
 // Execute executes the request
 //
 //	@return FileRebateDataProductCreateV2Response
-func (a *FileRebateDataProductCreateV2ApiService) postExecute(r *ApiOpenApi2FileRebateDataProductCreatePostRequest) (*FileRebateDataProductCreateV2Response, *http.Response, error) {
+func (a *FileRebateDataProductCreateV2ApiService) postExecute(r *ApiOpenApi2FileRebateDataProductCreatePostRequest) (*models.FileRebateDataProductCreateV2Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *FileRebateDataProductCreateV2Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.FileRebateDataProductCreateV2Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -82,7 +83,7 @@ func (a *FileRebateDataProductCreateV2ApiService) postExecute(r *ApiOpenApi2File
 	localVarPath := localBasePath + "/open_api/2/file/rebate/data_product/create/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
