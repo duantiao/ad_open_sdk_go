@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // LocalImageGetV30ApiService LocalImageGetV30Api service
@@ -26,7 +27,7 @@ type ApiOpenApiV30LocalImageGetGetRequest struct {
 	ctx            context.Context
 	ApiService     *LocalImageGetV30ApiService
 	localAccountId *int64
-	filtering      *LocalImageGetV30Filtering
+	filtering      *models.LocalImageGetV30Filtering
 	pageSize       *int64
 	page           *int64
 }
@@ -38,7 +39,7 @@ func (r *ApiOpenApiV30LocalImageGetGetRequest) LocalAccountId(localAccountId int
 }
 
 // 图片过滤条件
-func (r *ApiOpenApiV30LocalImageGetGetRequest) Filtering(filtering LocalImageGetV30Filtering) *ApiOpenApiV30LocalImageGetGetRequest {
+func (r *ApiOpenApiV30LocalImageGetGetRequest) Filtering(filtering models.LocalImageGetV30Filtering) *ApiOpenApiV30LocalImageGetGetRequest {
 	r.filtering = &filtering
 	return r
 }
@@ -55,7 +56,7 @@ func (r *ApiOpenApiV30LocalImageGetGetRequest) Page(page int64) *ApiOpenApiV30Lo
 	return r
 }
 
-func (r *ApiOpenApiV30LocalImageGetGetRequest) Execute() (*LocalImageGetV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30LocalImageGetGetRequest) Execute() (*models.LocalImageGetV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -89,12 +90,12 @@ func (a *LocalImageGetV30ApiService) Get(ctx context.Context) *ApiOpenApiV30Loca
 // Execute executes the request
 //
 //	@return LocalImageGetV30Response
-func (a *LocalImageGetV30ApiService) getExecute(r *ApiOpenApiV30LocalImageGetGetRequest) (*LocalImageGetV30Response, *http.Response, error) {
+func (a *LocalImageGetV30ApiService) getExecute(r *ApiOpenApiV30LocalImageGetGetRequest) (*models.LocalImageGetV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *LocalImageGetV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.LocalImageGetV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -104,7 +105,7 @@ func (a *LocalImageGetV30ApiService) getExecute(r *ApiOpenApiV30LocalImageGetGet
 	localVarPath := localBasePath + "/open_api/v3.0/local/image/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.localAccountId == nil {

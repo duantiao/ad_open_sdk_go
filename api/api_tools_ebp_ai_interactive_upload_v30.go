@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ToolsEbpAiInteractiveUploadV30ApiService ToolsEbpAiInteractiveUploadV30Api service
@@ -25,15 +26,15 @@ type ToolsEbpAiInteractiveUploadV30ApiService service
 type ApiOpenApiV30ToolsEbpAiInteractiveUploadPostRequest struct {
 	ctx                                   context.Context
 	ApiService                            *ToolsEbpAiInteractiveUploadV30ApiService
-	toolsEbpAiInteractiveUploadV30Request *ToolsEbpAiInteractiveUploadV30Request
+	toolsEbpAiInteractiveUploadV30Request *models.ToolsEbpAiInteractiveUploadV30Request
 }
 
-func (r *ApiOpenApiV30ToolsEbpAiInteractiveUploadPostRequest) ToolsEbpAiInteractiveUploadV30Request(toolsEbpAiInteractiveUploadV30Request ToolsEbpAiInteractiveUploadV30Request) *ApiOpenApiV30ToolsEbpAiInteractiveUploadPostRequest {
+func (r *ApiOpenApiV30ToolsEbpAiInteractiveUploadPostRequest) ToolsEbpAiInteractiveUploadV30Request(toolsEbpAiInteractiveUploadV30Request models.ToolsEbpAiInteractiveUploadV30Request) *ApiOpenApiV30ToolsEbpAiInteractiveUploadPostRequest {
 	r.toolsEbpAiInteractiveUploadV30Request = &toolsEbpAiInteractiveUploadV30Request
 	return r
 }
 
-func (r *ApiOpenApiV30ToolsEbpAiInteractiveUploadPostRequest) Execute() (*ToolsEbpAiInteractiveUploadV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30ToolsEbpAiInteractiveUploadPostRequest) Execute() (*models.ToolsEbpAiInteractiveUploadV30Response, *http.Response, error) {
 	return r.ApiService.postExecute(r)
 }
 
@@ -67,12 +68,12 @@ func (a *ToolsEbpAiInteractiveUploadV30ApiService) Post(ctx context.Context) *Ap
 // Execute executes the request
 //
 //	@return ToolsEbpAiInteractiveUploadV30Response
-func (a *ToolsEbpAiInteractiveUploadV30ApiService) postExecute(r *ApiOpenApiV30ToolsEbpAiInteractiveUploadPostRequest) (*ToolsEbpAiInteractiveUploadV30Response, *http.Response, error) {
+func (a *ToolsEbpAiInteractiveUploadV30ApiService) postExecute(r *ApiOpenApiV30ToolsEbpAiInteractiveUploadPostRequest) (*models.ToolsEbpAiInteractiveUploadV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ToolsEbpAiInteractiveUploadV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ToolsEbpAiInteractiveUploadV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -82,7 +83,7 @@ func (a *ToolsEbpAiInteractiveUploadV30ApiService) postExecute(r *ApiOpenApiV30T
 	localVarPath := localBasePath + "/open_api/v3.0/tools/ebp/ai_interactive/upload/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

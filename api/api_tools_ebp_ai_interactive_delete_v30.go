@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ToolsEbpAiInteractiveDeleteV30ApiService ToolsEbpAiInteractiveDeleteV30Api service
@@ -25,15 +26,15 @@ type ToolsEbpAiInteractiveDeleteV30ApiService service
 type ApiOpenApiV30ToolsEbpAiInteractiveDeletePostRequest struct {
 	ctx                                   context.Context
 	ApiService                            *ToolsEbpAiInteractiveDeleteV30ApiService
-	toolsEbpAiInteractiveDeleteV30Request *ToolsEbpAiInteractiveDeleteV30Request
+	toolsEbpAiInteractiveDeleteV30Request *models.ToolsEbpAiInteractiveDeleteV30Request
 }
 
-func (r *ApiOpenApiV30ToolsEbpAiInteractiveDeletePostRequest) ToolsEbpAiInteractiveDeleteV30Request(toolsEbpAiInteractiveDeleteV30Request ToolsEbpAiInteractiveDeleteV30Request) *ApiOpenApiV30ToolsEbpAiInteractiveDeletePostRequest {
+func (r *ApiOpenApiV30ToolsEbpAiInteractiveDeletePostRequest) ToolsEbpAiInteractiveDeleteV30Request(toolsEbpAiInteractiveDeleteV30Request models.ToolsEbpAiInteractiveDeleteV30Request) *ApiOpenApiV30ToolsEbpAiInteractiveDeletePostRequest {
 	r.toolsEbpAiInteractiveDeleteV30Request = &toolsEbpAiInteractiveDeleteV30Request
 	return r
 }
 
-func (r *ApiOpenApiV30ToolsEbpAiInteractiveDeletePostRequest) Execute() (*ToolsEbpAiInteractiveDeleteV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30ToolsEbpAiInteractiveDeletePostRequest) Execute() (*models.ToolsEbpAiInteractiveDeleteV30Response, *http.Response, error) {
 	return r.ApiService.postExecute(r)
 }
 
@@ -67,12 +68,12 @@ func (a *ToolsEbpAiInteractiveDeleteV30ApiService) Post(ctx context.Context) *Ap
 // Execute executes the request
 //
 //	@return ToolsEbpAiInteractiveDeleteV30Response
-func (a *ToolsEbpAiInteractiveDeleteV30ApiService) postExecute(r *ApiOpenApiV30ToolsEbpAiInteractiveDeletePostRequest) (*ToolsEbpAiInteractiveDeleteV30Response, *http.Response, error) {
+func (a *ToolsEbpAiInteractiveDeleteV30ApiService) postExecute(r *ApiOpenApiV30ToolsEbpAiInteractiveDeletePostRequest) (*models.ToolsEbpAiInteractiveDeleteV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ToolsEbpAiInteractiveDeleteV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ToolsEbpAiInteractiveDeleteV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -82,7 +83,7 @@ func (a *ToolsEbpAiInteractiveDeleteV30ApiService) postExecute(r *ApiOpenApiV30T
 	localVarPath := localBasePath + "/open_api/v3.0/tools/ebp/ai_interactive/delete/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // MaterialPackageGetV10ApiService MaterialPackageGetV10Api service
@@ -84,7 +85,7 @@ func (r *ApiOpenApiV10MaterialPackageGetGetRequest) CusId(cusId int64) *ApiOpenA
 	return r
 }
 
-func (r *ApiOpenApiV10MaterialPackageGetGetRequest) Execute() (*MaterialPackageGetV10Response, *http.Response, error) {
+func (r *ApiOpenApiV10MaterialPackageGetGetRequest) Execute() (*models.MaterialPackageGetV10Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -118,12 +119,12 @@ func (a *MaterialPackageGetV10ApiService) Get(ctx context.Context) *ApiOpenApiV1
 // Execute executes the request
 //
 //	@return MaterialPackageGetV10Response
-func (a *MaterialPackageGetV10ApiService) getExecute(r *ApiOpenApiV10MaterialPackageGetGetRequest) (*MaterialPackageGetV10Response, *http.Response, error) {
+func (a *MaterialPackageGetV10ApiService) getExecute(r *ApiOpenApiV10MaterialPackageGetGetRequest) (*models.MaterialPackageGetV10Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *MaterialPackageGetV10Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.MaterialPackageGetV10Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -133,7 +134,7 @@ func (a *MaterialPackageGetV10ApiService) getExecute(r *ApiOpenApiV10MaterialPac
 	localVarPath := localBasePath + "/open_api/v1.0/material_package/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserId == nil {

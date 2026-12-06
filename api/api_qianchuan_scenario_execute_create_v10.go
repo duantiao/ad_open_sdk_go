@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // QianchuanScenarioExecuteCreateV10ApiService QianchuanScenarioExecuteCreateV10Api service
@@ -26,7 +27,7 @@ type ApiOpenApiV10QianchuanScenarioExecuteCreatePostRequest struct {
 	ctx                                      context.Context
 	ApiService                               *QianchuanScenarioExecuteCreateV10ApiService
 	authorization                            *string
-	qianchuanScenarioExecuteCreateV10Request *QianchuanScenarioExecuteCreateV10Request
+	qianchuanScenarioExecuteCreateV10Request *models.QianchuanScenarioExecuteCreateV10Request
 }
 
 // Cogna Service JWT（由轻舟安全注入，调用方无需传入）
@@ -35,7 +36,7 @@ func (r *ApiOpenApiV10QianchuanScenarioExecuteCreatePostRequest) Authorization(a
 	return r
 }
 
-func (r *ApiOpenApiV10QianchuanScenarioExecuteCreatePostRequest) QianchuanScenarioExecuteCreateV10Request(qianchuanScenarioExecuteCreateV10Request QianchuanScenarioExecuteCreateV10Request) *ApiOpenApiV10QianchuanScenarioExecuteCreatePostRequest {
+func (r *ApiOpenApiV10QianchuanScenarioExecuteCreatePostRequest) QianchuanScenarioExecuteCreateV10Request(qianchuanScenarioExecuteCreateV10Request models.QianchuanScenarioExecuteCreateV10Request) *ApiOpenApiV10QianchuanScenarioExecuteCreatePostRequest {
 	r.qianchuanScenarioExecuteCreateV10Request = &qianchuanScenarioExecuteCreateV10Request
 	return r
 }
@@ -78,7 +79,7 @@ func (a *QianchuanScenarioExecuteCreateV10ApiService) postExecute(r *ApiOpenApiV
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
+		formFiles           map[string]*models.FormFileInfo
 		localVarReturnValue []byte
 	)
 
@@ -89,7 +90,7 @@ func (a *QianchuanScenarioExecuteCreateV10ApiService) postExecute(r *ApiOpenApiV
 	localVarPath := localBasePath + "/open_api/v1.0/qianchuan_scenario_execute/create/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

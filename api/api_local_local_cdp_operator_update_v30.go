@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // LocalLocalCdpOperatorUpdateV30ApiService LocalLocalCdpOperatorUpdateV30Api service
@@ -25,10 +26,10 @@ type LocalLocalCdpOperatorUpdateV30ApiService service
 type ApiOpenApiV30LocalLocalCdpOperatorUpdatePostRequest struct {
 	ctx                                   context.Context
 	ApiService                            *LocalLocalCdpOperatorUpdateV30ApiService
-	localLocalCdpOperatorUpdateV30Request *LocalLocalCdpOperatorUpdateV30Request
+	localLocalCdpOperatorUpdateV30Request *models.LocalLocalCdpOperatorUpdateV30Request
 }
 
-func (r *ApiOpenApiV30LocalLocalCdpOperatorUpdatePostRequest) LocalLocalCdpOperatorUpdateV30Request(localLocalCdpOperatorUpdateV30Request LocalLocalCdpOperatorUpdateV30Request) *ApiOpenApiV30LocalLocalCdpOperatorUpdatePostRequest {
+func (r *ApiOpenApiV30LocalLocalCdpOperatorUpdatePostRequest) LocalLocalCdpOperatorUpdateV30Request(localLocalCdpOperatorUpdateV30Request models.LocalLocalCdpOperatorUpdateV30Request) *ApiOpenApiV30LocalLocalCdpOperatorUpdatePostRequest {
 	r.localLocalCdpOperatorUpdateV30Request = &localLocalCdpOperatorUpdateV30Request
 	return r
 }
@@ -71,7 +72,7 @@ func (a *LocalLocalCdpOperatorUpdateV30ApiService) postExecute(r *ApiOpenApiV30L
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
+		formFiles           map[string]*models.FormFileInfo
 		localVarReturnValue []byte
 	)
 
@@ -82,7 +83,7 @@ func (a *LocalLocalCdpOperatorUpdateV30ApiService) postExecute(r *ApiOpenApiV30L
 	localVarPath := localBasePath + "/open_api/v3.0/local/local_cdp_operator/update/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

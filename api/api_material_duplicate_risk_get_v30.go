@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // MaterialDuplicateRiskGetV30ApiService MaterialDuplicateRiskGetV30Api service
@@ -28,7 +29,7 @@ type ApiOpenApiV30MaterialDuplicateRiskGetGetRequest struct {
 	advertiserId *int64
 	materialIds  *[]int64
 	projectId    *int64
-	projectInfo  *MaterialDuplicateRiskGetV30ProjectInfo
+	projectInfo  *models.MaterialDuplicateRiskGetV30ProjectInfo
 }
 
 // 投放账户 ID。
@@ -50,12 +51,12 @@ func (r *ApiOpenApiV30MaterialDuplicateRiskGetGetRequest) ProjectId(projectId in
 }
 
 // 投前查询的项目投放设置，与 project_id 二选一。
-func (r *ApiOpenApiV30MaterialDuplicateRiskGetGetRequest) ProjectInfo(projectInfo MaterialDuplicateRiskGetV30ProjectInfo) *ApiOpenApiV30MaterialDuplicateRiskGetGetRequest {
+func (r *ApiOpenApiV30MaterialDuplicateRiskGetGetRequest) ProjectInfo(projectInfo models.MaterialDuplicateRiskGetV30ProjectInfo) *ApiOpenApiV30MaterialDuplicateRiskGetGetRequest {
 	r.projectInfo = &projectInfo
 	return r
 }
 
-func (r *ApiOpenApiV30MaterialDuplicateRiskGetGetRequest) Execute() (*MaterialDuplicateRiskGetV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30MaterialDuplicateRiskGetGetRequest) Execute() (*models.MaterialDuplicateRiskGetV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -89,12 +90,12 @@ func (a *MaterialDuplicateRiskGetV30ApiService) Get(ctx context.Context) *ApiOpe
 // Execute executes the request
 //
 //	@return MaterialDuplicateRiskGetV30Response
-func (a *MaterialDuplicateRiskGetV30ApiService) getExecute(r *ApiOpenApiV30MaterialDuplicateRiskGetGetRequest) (*MaterialDuplicateRiskGetV30Response, *http.Response, error) {
+func (a *MaterialDuplicateRiskGetV30ApiService) getExecute(r *ApiOpenApiV30MaterialDuplicateRiskGetGetRequest) (*models.MaterialDuplicateRiskGetV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *MaterialDuplicateRiskGetV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.MaterialDuplicateRiskGetV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -104,7 +105,7 @@ func (a *MaterialDuplicateRiskGetV30ApiService) getExecute(r *ApiOpenApiV30Mater
 	localVarPath := localBasePath + "/open_api/v3.0/material/duplicate_risk/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserId == nil {

@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // LocalCarouselUpdateV30ApiService LocalCarouselUpdateV30Api service
@@ -25,15 +26,15 @@ type LocalCarouselUpdateV30ApiService service
 type ApiOpenApiV30LocalCarouselUpdatePostRequest struct {
 	ctx                           context.Context
 	ApiService                    *LocalCarouselUpdateV30ApiService
-	localCarouselUpdateV30Request *LocalCarouselUpdateV30Request
+	localCarouselUpdateV30Request *models.LocalCarouselUpdateV30Request
 }
 
-func (r *ApiOpenApiV30LocalCarouselUpdatePostRequest) LocalCarouselUpdateV30Request(localCarouselUpdateV30Request LocalCarouselUpdateV30Request) *ApiOpenApiV30LocalCarouselUpdatePostRequest {
+func (r *ApiOpenApiV30LocalCarouselUpdatePostRequest) LocalCarouselUpdateV30Request(localCarouselUpdateV30Request models.LocalCarouselUpdateV30Request) *ApiOpenApiV30LocalCarouselUpdatePostRequest {
 	r.localCarouselUpdateV30Request = &localCarouselUpdateV30Request
 	return r
 }
 
-func (r *ApiOpenApiV30LocalCarouselUpdatePostRequest) Execute() (*LocalCarouselUpdateV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30LocalCarouselUpdatePostRequest) Execute() (*models.LocalCarouselUpdateV30Response, *http.Response, error) {
 	return r.ApiService.postExecute(r)
 }
 
@@ -67,12 +68,12 @@ func (a *LocalCarouselUpdateV30ApiService) Post(ctx context.Context) *ApiOpenApi
 // Execute executes the request
 //
 //	@return LocalCarouselUpdateV30Response
-func (a *LocalCarouselUpdateV30ApiService) postExecute(r *ApiOpenApiV30LocalCarouselUpdatePostRequest) (*LocalCarouselUpdateV30Response, *http.Response, error) {
+func (a *LocalCarouselUpdateV30ApiService) postExecute(r *ApiOpenApiV30LocalCarouselUpdatePostRequest) (*models.LocalCarouselUpdateV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *LocalCarouselUpdateV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.LocalCarouselUpdateV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -82,7 +83,7 @@ func (a *LocalCarouselUpdateV30ApiService) postExecute(r *ApiOpenApiV30LocalCaro
 	localVarPath := localBasePath + "/open_api/v3.0/local/carousel/update/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

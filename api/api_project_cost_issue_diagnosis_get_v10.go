@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ProjectCostIssueDiagnosisGetV10ApiService ProjectCostIssueDiagnosisGetV10Api service
@@ -92,7 +93,7 @@ func (r *ApiOpenApiV10ProjectCostIssueDiagnosisGetGetRequest) AsOf(asOf string) 
 	return r
 }
 
-func (r *ApiOpenApiV10ProjectCostIssueDiagnosisGetGetRequest) Execute() (*ProjectCostIssueDiagnosisGetV10Response, *http.Response, error) {
+func (r *ApiOpenApiV10ProjectCostIssueDiagnosisGetGetRequest) Execute() (*models.ProjectCostIssueDiagnosisGetV10Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -126,12 +127,12 @@ func (a *ProjectCostIssueDiagnosisGetV10ApiService) Get(ctx context.Context) *Ap
 // Execute executes the request
 //
 //	@return ProjectCostIssueDiagnosisGetV10Response
-func (a *ProjectCostIssueDiagnosisGetV10ApiService) getExecute(r *ApiOpenApiV10ProjectCostIssueDiagnosisGetGetRequest) (*ProjectCostIssueDiagnosisGetV10Response, *http.Response, error) {
+func (a *ProjectCostIssueDiagnosisGetV10ApiService) getExecute(r *ApiOpenApiV10ProjectCostIssueDiagnosisGetGetRequest) (*models.ProjectCostIssueDiagnosisGetV10Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ProjectCostIssueDiagnosisGetV10Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ProjectCostIssueDiagnosisGetV10Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -141,7 +142,7 @@ func (a *ProjectCostIssueDiagnosisGetV10ApiService) getExecute(r *ApiOpenApiV10P
 	localVarPath := localBasePath + "/open_api/v1.0/project_cost_issue_diagnosis/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserId == nil {

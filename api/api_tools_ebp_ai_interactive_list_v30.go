@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ToolsEbpAiInteractiveListV30ApiService ToolsEbpAiInteractiveListV30Api service
@@ -27,7 +28,7 @@ type ApiOpenApiV30ToolsEbpAiInteractiveListGetRequest struct {
 	ApiService  *ToolsEbpAiInteractiveListV30ApiService
 	accountId   *int64
 	accountType *string
-	filtering   *ToolsEbpAiInteractiveListV30Filtering
+	filtering   *models.ToolsEbpAiInteractiveListV30Filtering
 	page        *int64
 	pageSize    *int64
 }
@@ -45,7 +46,7 @@ func (r *ApiOpenApiV30ToolsEbpAiInteractiveListGetRequest) AccountType(accountTy
 }
 
 // 过滤器
-func (r *ApiOpenApiV30ToolsEbpAiInteractiveListGetRequest) Filtering(filtering ToolsEbpAiInteractiveListV30Filtering) *ApiOpenApiV30ToolsEbpAiInteractiveListGetRequest {
+func (r *ApiOpenApiV30ToolsEbpAiInteractiveListGetRequest) Filtering(filtering models.ToolsEbpAiInteractiveListV30Filtering) *ApiOpenApiV30ToolsEbpAiInteractiveListGetRequest {
 	r.filtering = &filtering
 	return r
 }
@@ -62,7 +63,7 @@ func (r *ApiOpenApiV30ToolsEbpAiInteractiveListGetRequest) PageSize(pageSize int
 	return r
 }
 
-func (r *ApiOpenApiV30ToolsEbpAiInteractiveListGetRequest) Execute() (*ToolsEbpAiInteractiveListV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30ToolsEbpAiInteractiveListGetRequest) Execute() (*models.ToolsEbpAiInteractiveListV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -96,12 +97,12 @@ func (a *ToolsEbpAiInteractiveListV30ApiService) Get(ctx context.Context) *ApiOp
 // Execute executes the request
 //
 //	@return ToolsEbpAiInteractiveListV30Response
-func (a *ToolsEbpAiInteractiveListV30ApiService) getExecute(r *ApiOpenApiV30ToolsEbpAiInteractiveListGetRequest) (*ToolsEbpAiInteractiveListV30Response, *http.Response, error) {
+func (a *ToolsEbpAiInteractiveListV30ApiService) getExecute(r *ApiOpenApiV30ToolsEbpAiInteractiveListGetRequest) (*models.ToolsEbpAiInteractiveListV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ToolsEbpAiInteractiveListV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ToolsEbpAiInteractiveListV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -111,7 +112,7 @@ func (a *ToolsEbpAiInteractiveListV30ApiService) getExecute(r *ApiOpenApiV30Tool
 	localVarPath := localBasePath + "/open_api/v3.0/tools/ebp/ai_interactive/list/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.accountId == nil {

@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // StarOrderPicGetV2ApiService StarOrderPicGetV2Api service
@@ -41,7 +42,7 @@ func (r *ApiOpenApi2StarOrderPicGetGetRequest) OrderIds(orderIds []int64) *ApiOp
 	return r
 }
 
-func (r *ApiOpenApi2StarOrderPicGetGetRequest) Execute() (*StarOrderPicGetV2Response, *http.Response, error) {
+func (r *ApiOpenApi2StarOrderPicGetGetRequest) Execute() (*models.StarOrderPicGetV2Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -75,12 +76,12 @@ func (a *StarOrderPicGetV2ApiService) Get(ctx context.Context) *ApiOpenApi2StarO
 // Execute executes the request
 //
 //	@return StarOrderPicGetV2Response
-func (a *StarOrderPicGetV2ApiService) getExecute(r *ApiOpenApi2StarOrderPicGetGetRequest) (*StarOrderPicGetV2Response, *http.Response, error) {
+func (a *StarOrderPicGetV2ApiService) getExecute(r *ApiOpenApi2StarOrderPicGetGetRequest) (*models.StarOrderPicGetV2Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *StarOrderPicGetV2Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.StarOrderPicGetV2Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -90,7 +91,7 @@ func (a *StarOrderPicGetV2ApiService) getExecute(r *ApiOpenApi2StarOrderPicGetGe
 	localVarPath := localBasePath + "/open_api/2/star/order/pic/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.starId == nil {

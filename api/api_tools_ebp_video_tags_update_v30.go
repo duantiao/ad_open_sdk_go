@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ToolsEbpVideoTagsUpdateV30ApiService ToolsEbpVideoTagsUpdateV30Api service
@@ -25,15 +26,15 @@ type ToolsEbpVideoTagsUpdateV30ApiService service
 type ApiOpenApiV30ToolsEbpVideoTagsUpdatePostRequest struct {
 	ctx                               context.Context
 	ApiService                        *ToolsEbpVideoTagsUpdateV30ApiService
-	toolsEbpVideoTagsUpdateV30Request *ToolsEbpVideoTagsUpdateV30Request
+	toolsEbpVideoTagsUpdateV30Request *models.ToolsEbpVideoTagsUpdateV30Request
 }
 
-func (r *ApiOpenApiV30ToolsEbpVideoTagsUpdatePostRequest) ToolsEbpVideoTagsUpdateV30Request(toolsEbpVideoTagsUpdateV30Request ToolsEbpVideoTagsUpdateV30Request) *ApiOpenApiV30ToolsEbpVideoTagsUpdatePostRequest {
+func (r *ApiOpenApiV30ToolsEbpVideoTagsUpdatePostRequest) ToolsEbpVideoTagsUpdateV30Request(toolsEbpVideoTagsUpdateV30Request models.ToolsEbpVideoTagsUpdateV30Request) *ApiOpenApiV30ToolsEbpVideoTagsUpdatePostRequest {
 	r.toolsEbpVideoTagsUpdateV30Request = &toolsEbpVideoTagsUpdateV30Request
 	return r
 }
 
-func (r *ApiOpenApiV30ToolsEbpVideoTagsUpdatePostRequest) Execute() (*ToolsEbpVideoTagsUpdateV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30ToolsEbpVideoTagsUpdatePostRequest) Execute() (*models.ToolsEbpVideoTagsUpdateV30Response, *http.Response, error) {
 	return r.ApiService.postExecute(r)
 }
 
@@ -67,12 +68,12 @@ func (a *ToolsEbpVideoTagsUpdateV30ApiService) Post(ctx context.Context) *ApiOpe
 // Execute executes the request
 //
 //	@return ToolsEbpVideoTagsUpdateV30Response
-func (a *ToolsEbpVideoTagsUpdateV30ApiService) postExecute(r *ApiOpenApiV30ToolsEbpVideoTagsUpdatePostRequest) (*ToolsEbpVideoTagsUpdateV30Response, *http.Response, error) {
+func (a *ToolsEbpVideoTagsUpdateV30ApiService) postExecute(r *ApiOpenApiV30ToolsEbpVideoTagsUpdatePostRequest) (*models.ToolsEbpVideoTagsUpdateV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ToolsEbpVideoTagsUpdateV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ToolsEbpVideoTagsUpdateV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -82,7 +83,7 @@ func (a *ToolsEbpVideoTagsUpdateV30ApiService) postExecute(r *ApiOpenApiV30Tools
 	localVarPath := localBasePath + "/open_api/v3.0/tools/ebp/video/tags/update/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

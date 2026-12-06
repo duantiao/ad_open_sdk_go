@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // QianchuanScenarioInputSchemaCreateV10ApiService QianchuanScenarioInputSchemaCreateV10Api service
@@ -26,7 +27,7 @@ type ApiOpenApiV10QianchuanScenarioInputSchemaCreatePostRequest struct {
 	ctx                                          context.Context
 	ApiService                                   *QianchuanScenarioInputSchemaCreateV10ApiService
 	authorization                                *string
-	qianchuanScenarioInputSchemaCreateV10Request *QianchuanScenarioInputSchemaCreateV10Request
+	qianchuanScenarioInputSchemaCreateV10Request *models.QianchuanScenarioInputSchemaCreateV10Request
 }
 
 // Cogna Service JWT（由轻舟安全注入，调用方无需传入）
@@ -35,7 +36,7 @@ func (r *ApiOpenApiV10QianchuanScenarioInputSchemaCreatePostRequest) Authorizati
 	return r
 }
 
-func (r *ApiOpenApiV10QianchuanScenarioInputSchemaCreatePostRequest) QianchuanScenarioInputSchemaCreateV10Request(qianchuanScenarioInputSchemaCreateV10Request QianchuanScenarioInputSchemaCreateV10Request) *ApiOpenApiV10QianchuanScenarioInputSchemaCreatePostRequest {
+func (r *ApiOpenApiV10QianchuanScenarioInputSchemaCreatePostRequest) QianchuanScenarioInputSchemaCreateV10Request(qianchuanScenarioInputSchemaCreateV10Request models.QianchuanScenarioInputSchemaCreateV10Request) *ApiOpenApiV10QianchuanScenarioInputSchemaCreatePostRequest {
 	r.qianchuanScenarioInputSchemaCreateV10Request = &qianchuanScenarioInputSchemaCreateV10Request
 	return r
 }
@@ -78,7 +79,7 @@ func (a *QianchuanScenarioInputSchemaCreateV10ApiService) postExecute(r *ApiOpen
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
+		formFiles           map[string]*models.FormFileInfo
 		localVarReturnValue []byte
 	)
 
@@ -89,7 +90,7 @@ func (a *QianchuanScenarioInputSchemaCreateV10ApiService) postExecute(r *ApiOpen
 	localVarPath := localBasePath + "/open_api/v1.0/qianchuan_scenario_input_schema/create/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

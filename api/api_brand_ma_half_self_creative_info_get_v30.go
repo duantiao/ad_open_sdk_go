@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // BrandMaHalfSelfCreativeInfoGetV30ApiService BrandMaHalfSelfCreativeInfoGetV30Api service
@@ -29,8 +30,8 @@ type ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest struct {
 	adIds         *[]int64
 	creativeIds   *[]int64
 	campaignId    *int64
-	adTimeRange   *BrandMaHalfSelfCreativeInfoGetV30AdTimeRange
-	page          *BrandMaHalfSelfCreativeInfoGetV30Page
+	adTimeRange   *models.BrandMaHalfSelfCreativeInfoGetV30AdTimeRange
+	page          *models.BrandMaHalfSelfCreativeInfoGetV30Page
 	adName        *string
 }
 
@@ -59,13 +60,13 @@ func (r *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest) CampaignId(campa
 }
 
 // 计划时间范围
-func (r *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest) AdTimeRange(adTimeRange BrandMaHalfSelfCreativeInfoGetV30AdTimeRange) *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest {
+func (r *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest) AdTimeRange(adTimeRange models.BrandMaHalfSelfCreativeInfoGetV30AdTimeRange) *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest {
 	r.adTimeRange = &adTimeRange
 	return r
 }
 
 // 分页参数，不传默认第一页10条
-func (r *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest) Page(page BrandMaHalfSelfCreativeInfoGetV30Page) *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest {
+func (r *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest) Page(page models.BrandMaHalfSelfCreativeInfoGetV30Page) *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest {
 	r.page = &page
 	return r
 }
@@ -76,7 +77,7 @@ func (r *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest) AdName(adName st
 	return r
 }
 
-func (r *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest) Execute() (*BrandMaHalfSelfCreativeInfoGetV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest) Execute() (*models.BrandMaHalfSelfCreativeInfoGetV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -110,12 +111,12 @@ func (a *BrandMaHalfSelfCreativeInfoGetV30ApiService) Get(ctx context.Context) *
 // Execute executes the request
 //
 //	@return BrandMaHalfSelfCreativeInfoGetV30Response
-func (a *BrandMaHalfSelfCreativeInfoGetV30ApiService) getExecute(r *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest) (*BrandMaHalfSelfCreativeInfoGetV30Response, *http.Response, error) {
+func (a *BrandMaHalfSelfCreativeInfoGetV30ApiService) getExecute(r *ApiOpenApiV30BrandMaHalfSelfCreativeInfoGetGetRequest) (*models.BrandMaHalfSelfCreativeInfoGetV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *BrandMaHalfSelfCreativeInfoGetV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.BrandMaHalfSelfCreativeInfoGetV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -125,7 +126,7 @@ func (a *BrandMaHalfSelfCreativeInfoGetV30ApiService) getExecute(r *ApiOpenApiV3
 	localVarPath := localBasePath + "/open_api/v3.0/brand/ma/half_self_creative_info/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserIds == nil {

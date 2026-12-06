@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // Oauth2RefreshTokenForPublicClientUpdateApiService Oauth2RefreshTokenForPublicClientUpdateApi service
@@ -25,15 +26,15 @@ type Oauth2RefreshTokenForPublicClientUpdateApiService service
 type ApiOpenApiOauth2RefreshTokenForPublicClientUpdatePostRequest struct {
 	ctx                                            context.Context
 	ApiService                                     *Oauth2RefreshTokenForPublicClientUpdateApiService
-	oauth2RefreshTokenForPublicClientUpdateRequest *Oauth2RefreshTokenForPublicClientUpdateRequest
+	oauth2RefreshTokenForPublicClientUpdateRequest *models.Oauth2RefreshTokenForPublicClientUpdateRequest
 }
 
-func (r *ApiOpenApiOauth2RefreshTokenForPublicClientUpdatePostRequest) Oauth2RefreshTokenForPublicClientUpdateRequest(oauth2RefreshTokenForPublicClientUpdateRequest Oauth2RefreshTokenForPublicClientUpdateRequest) *ApiOpenApiOauth2RefreshTokenForPublicClientUpdatePostRequest {
+func (r *ApiOpenApiOauth2RefreshTokenForPublicClientUpdatePostRequest) Oauth2RefreshTokenForPublicClientUpdateRequest(oauth2RefreshTokenForPublicClientUpdateRequest models.Oauth2RefreshTokenForPublicClientUpdateRequest) *ApiOpenApiOauth2RefreshTokenForPublicClientUpdatePostRequest {
 	r.oauth2RefreshTokenForPublicClientUpdateRequest = &oauth2RefreshTokenForPublicClientUpdateRequest
 	return r
 }
 
-func (r *ApiOpenApiOauth2RefreshTokenForPublicClientUpdatePostRequest) Execute() (*Oauth2RefreshTokenForPublicClientUpdateResponse, *http.Response, error) {
+func (r *ApiOpenApiOauth2RefreshTokenForPublicClientUpdatePostRequest) Execute() (*models.Oauth2RefreshTokenForPublicClientUpdateResponse, *http.Response, error) {
 	return r.ApiService.postExecute(r)
 }
 
@@ -67,12 +68,12 @@ func (a *Oauth2RefreshTokenForPublicClientUpdateApiService) Post(ctx context.Con
 // Execute executes the request
 //
 //	@return Oauth2RefreshTokenForPublicClientUpdateResponse
-func (a *Oauth2RefreshTokenForPublicClientUpdateApiService) postExecute(r *ApiOpenApiOauth2RefreshTokenForPublicClientUpdatePostRequest) (*Oauth2RefreshTokenForPublicClientUpdateResponse, *http.Response, error) {
+func (a *Oauth2RefreshTokenForPublicClientUpdateApiService) postExecute(r *ApiOpenApiOauth2RefreshTokenForPublicClientUpdatePostRequest) (*models.Oauth2RefreshTokenForPublicClientUpdateResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *Oauth2RefreshTokenForPublicClientUpdateResponse
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.Oauth2RefreshTokenForPublicClientUpdateResponse
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -82,7 +83,7 @@ func (a *Oauth2RefreshTokenForPublicClientUpdateApiService) postExecute(r *ApiOp
 	localVarPath := localBasePath + "/open_api/oauth2/refresh_token_for_public_client/update/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

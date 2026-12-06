@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // QianchuanScenarioKnowledgeCreateV10ApiService QianchuanScenarioKnowledgeCreateV10Api service
@@ -26,7 +27,7 @@ type ApiOpenApiV10QianchuanScenarioKnowledgeCreatePostRequest struct {
 	ctx                                        context.Context
 	ApiService                                 *QianchuanScenarioKnowledgeCreateV10ApiService
 	authorization                              *string
-	qianchuanScenarioKnowledgeCreateV10Request *QianchuanScenarioKnowledgeCreateV10Request
+	qianchuanScenarioKnowledgeCreateV10Request *models.QianchuanScenarioKnowledgeCreateV10Request
 }
 
 // Cogna Service JWT（由轻舟安全注入，调用方无需传入）
@@ -35,7 +36,7 @@ func (r *ApiOpenApiV10QianchuanScenarioKnowledgeCreatePostRequest) Authorization
 	return r
 }
 
-func (r *ApiOpenApiV10QianchuanScenarioKnowledgeCreatePostRequest) QianchuanScenarioKnowledgeCreateV10Request(qianchuanScenarioKnowledgeCreateV10Request QianchuanScenarioKnowledgeCreateV10Request) *ApiOpenApiV10QianchuanScenarioKnowledgeCreatePostRequest {
+func (r *ApiOpenApiV10QianchuanScenarioKnowledgeCreatePostRequest) QianchuanScenarioKnowledgeCreateV10Request(qianchuanScenarioKnowledgeCreateV10Request models.QianchuanScenarioKnowledgeCreateV10Request) *ApiOpenApiV10QianchuanScenarioKnowledgeCreatePostRequest {
 	r.qianchuanScenarioKnowledgeCreateV10Request = &qianchuanScenarioKnowledgeCreateV10Request
 	return r
 }
@@ -78,7 +79,7 @@ func (a *QianchuanScenarioKnowledgeCreateV10ApiService) postExecute(r *ApiOpenAp
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
+		formFiles           map[string]*models.FormFileInfo
 		localVarReturnValue []byte
 	)
 
@@ -89,7 +90,7 @@ func (a *QianchuanScenarioKnowledgeCreateV10ApiService) postExecute(r *ApiOpenAp
 	localVarPath := localBasePath + "/open_api/v1.0/qianchuan_scenario_knowledge/create/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

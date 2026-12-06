@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ToolsEbpVideoTagsListV30ApiService ToolsEbpVideoTagsListV30Api service
@@ -47,7 +48,7 @@ func (r *ApiOpenApiV30ToolsEbpVideoTagsListGetRequest) AccountType(accountType s
 	return r
 }
 
-func (r *ApiOpenApiV30ToolsEbpVideoTagsListGetRequest) Execute() (*ToolsEbpVideoTagsListV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30ToolsEbpVideoTagsListGetRequest) Execute() (*models.ToolsEbpVideoTagsListV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -81,12 +82,12 @@ func (a *ToolsEbpVideoTagsListV30ApiService) Get(ctx context.Context) *ApiOpenAp
 // Execute executes the request
 //
 //	@return ToolsEbpVideoTagsListV30Response
-func (a *ToolsEbpVideoTagsListV30ApiService) getExecute(r *ApiOpenApiV30ToolsEbpVideoTagsListGetRequest) (*ToolsEbpVideoTagsListV30Response, *http.Response, error) {
+func (a *ToolsEbpVideoTagsListV30ApiService) getExecute(r *ApiOpenApiV30ToolsEbpVideoTagsListGetRequest) (*models.ToolsEbpVideoTagsListV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ToolsEbpVideoTagsListV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ToolsEbpVideoTagsListV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -96,7 +97,7 @@ func (a *ToolsEbpVideoTagsListV30ApiService) getExecute(r *ApiOpenApiV30ToolsEbp
 	localVarPath := localBasePath + "/open_api/v3.0/tools/ebp/video/tags/list/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.accountId == nil {

@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // LocalOcProjectUpdateV30ApiService LocalOcProjectUpdateV30Api service
@@ -25,15 +26,15 @@ type LocalOcProjectUpdateV30ApiService service
 type ApiOpenApiV30LocalOcProjectUpdatePostRequest struct {
 	ctx                            context.Context
 	ApiService                     *LocalOcProjectUpdateV30ApiService
-	localOcProjectUpdateV30Request *LocalOcProjectUpdateV30Request
+	localOcProjectUpdateV30Request *models.LocalOcProjectUpdateV30Request
 }
 
-func (r *ApiOpenApiV30LocalOcProjectUpdatePostRequest) LocalOcProjectUpdateV30Request(localOcProjectUpdateV30Request LocalOcProjectUpdateV30Request) *ApiOpenApiV30LocalOcProjectUpdatePostRequest {
+func (r *ApiOpenApiV30LocalOcProjectUpdatePostRequest) LocalOcProjectUpdateV30Request(localOcProjectUpdateV30Request models.LocalOcProjectUpdateV30Request) *ApiOpenApiV30LocalOcProjectUpdatePostRequest {
 	r.localOcProjectUpdateV30Request = &localOcProjectUpdateV30Request
 	return r
 }
 
-func (r *ApiOpenApiV30LocalOcProjectUpdatePostRequest) Execute() (*LocalOcProjectUpdateV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30LocalOcProjectUpdatePostRequest) Execute() (*models.LocalOcProjectUpdateV30Response, *http.Response, error) {
 	return r.ApiService.postExecute(r)
 }
 
@@ -67,12 +68,12 @@ func (a *LocalOcProjectUpdateV30ApiService) Post(ctx context.Context) *ApiOpenAp
 // Execute executes the request
 //
 //	@return LocalOcProjectUpdateV30Response
-func (a *LocalOcProjectUpdateV30ApiService) postExecute(r *ApiOpenApiV30LocalOcProjectUpdatePostRequest) (*LocalOcProjectUpdateV30Response, *http.Response, error) {
+func (a *LocalOcProjectUpdateV30ApiService) postExecute(r *ApiOpenApiV30LocalOcProjectUpdatePostRequest) (*models.LocalOcProjectUpdateV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *LocalOcProjectUpdateV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.LocalOcProjectUpdateV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -82,7 +83,7 @@ func (a *LocalOcProjectUpdateV30ApiService) postExecute(r *ApiOpenApiV30LocalOcP
 	localVarPath := localBasePath + "/open_api/v3.0/local/oc_project/update/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

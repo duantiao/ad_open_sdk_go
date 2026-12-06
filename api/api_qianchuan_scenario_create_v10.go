@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // QianchuanScenarioCreateV10ApiService QianchuanScenarioCreateV10Api service
@@ -25,10 +26,10 @@ type QianchuanScenarioCreateV10ApiService service
 type ApiOpenApiV10QianchuanScenarioCreatePostRequest struct {
 	ctx                               context.Context
 	ApiService                        *QianchuanScenarioCreateV10ApiService
-	qianchuanScenarioCreateV10Request *QianchuanScenarioCreateV10Request
+	qianchuanScenarioCreateV10Request *models.QianchuanScenarioCreateV10Request
 }
 
-func (r *ApiOpenApiV10QianchuanScenarioCreatePostRequest) QianchuanScenarioCreateV10Request(qianchuanScenarioCreateV10Request QianchuanScenarioCreateV10Request) *ApiOpenApiV10QianchuanScenarioCreatePostRequest {
+func (r *ApiOpenApiV10QianchuanScenarioCreatePostRequest) QianchuanScenarioCreateV10Request(qianchuanScenarioCreateV10Request models.QianchuanScenarioCreateV10Request) *ApiOpenApiV10QianchuanScenarioCreatePostRequest {
 	r.qianchuanScenarioCreateV10Request = &qianchuanScenarioCreateV10Request
 	return r
 }
@@ -71,7 +72,7 @@ func (a *QianchuanScenarioCreateV10ApiService) postExecute(r *ApiOpenApiV10Qianc
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
+		formFiles           map[string]*models.FormFileInfo
 		localVarReturnValue []byte
 	)
 
@@ -82,7 +83,7 @@ func (a *QianchuanScenarioCreateV10ApiService) postExecute(r *ApiOpenApiV10Qianc
 	localVarPath := localBasePath + "/open_api/v1.0/qianchuan_scenario/create/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 

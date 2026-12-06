@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // BrandMaMaterialListV30ApiService BrandMaMaterialListV30Api service
@@ -30,13 +31,13 @@ type ApiOpenApiV30BrandMaMaterialListGetRequest struct {
 	materialStatus    *[]int64
 	startTime         *string
 	endTime           *string
-	page              *BrandMaMaterialListV30Page
+	page              *models.BrandMaMaterialListV30Page
 	materialName      *string
 	createStartTime   *string
 	createEndTime     *string
 	iesCoreUserId     *string
-	orderFilter       *BrandMaMaterialListV30OrderFilter
-	materialNameMatch *BrandMaMaterialListV30MaterialNameMatch
+	orderFilter       *models.BrandMaMaterialListV30OrderFilter
+	materialNameMatch *models.BrandMaMaterialListV30MaterialNameMatch
 }
 
 // 广告主ID
@@ -70,7 +71,7 @@ func (r *ApiOpenApiV30BrandMaMaterialListGetRequest) EndTime(endTime string) *Ap
 }
 
 // 分页信息
-func (r *ApiOpenApiV30BrandMaMaterialListGetRequest) Page(page BrandMaMaterialListV30Page) *ApiOpenApiV30BrandMaMaterialListGetRequest {
+func (r *ApiOpenApiV30BrandMaMaterialListGetRequest) Page(page models.BrandMaMaterialListV30Page) *ApiOpenApiV30BrandMaMaterialListGetRequest {
 	r.page = &page
 	return r
 }
@@ -99,18 +100,18 @@ func (r *ApiOpenApiV30BrandMaMaterialListGetRequest) IesCoreUserId(iesCoreUserId
 	return r
 }
 
-func (r *ApiOpenApiV30BrandMaMaterialListGetRequest) OrderFilter(orderFilter BrandMaMaterialListV30OrderFilter) *ApiOpenApiV30BrandMaMaterialListGetRequest {
+func (r *ApiOpenApiV30BrandMaMaterialListGetRequest) OrderFilter(orderFilter models.BrandMaMaterialListV30OrderFilter) *ApiOpenApiV30BrandMaMaterialListGetRequest {
 	r.orderFilter = &orderFilter
 	return r
 }
 
 // 创意名称查询
-func (r *ApiOpenApiV30BrandMaMaterialListGetRequest) MaterialNameMatch(materialNameMatch BrandMaMaterialListV30MaterialNameMatch) *ApiOpenApiV30BrandMaMaterialListGetRequest {
+func (r *ApiOpenApiV30BrandMaMaterialListGetRequest) MaterialNameMatch(materialNameMatch models.BrandMaMaterialListV30MaterialNameMatch) *ApiOpenApiV30BrandMaMaterialListGetRequest {
 	r.materialNameMatch = &materialNameMatch
 	return r
 }
 
-func (r *ApiOpenApiV30BrandMaMaterialListGetRequest) Execute() (*BrandMaMaterialListV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30BrandMaMaterialListGetRequest) Execute() (*models.BrandMaMaterialListV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -144,12 +145,12 @@ func (a *BrandMaMaterialListV30ApiService) Get(ctx context.Context) *ApiOpenApiV
 // Execute executes the request
 //
 //	@return BrandMaMaterialListV30Response
-func (a *BrandMaMaterialListV30ApiService) getExecute(r *ApiOpenApiV30BrandMaMaterialListGetRequest) (*BrandMaMaterialListV30Response, *http.Response, error) {
+func (a *BrandMaMaterialListV30ApiService) getExecute(r *ApiOpenApiV30BrandMaMaterialListGetRequest) (*models.BrandMaMaterialListV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *BrandMaMaterialListV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.BrandMaMaterialListV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -159,7 +160,7 @@ func (a *BrandMaMaterialListV30ApiService) getExecute(r *ApiOpenApiV30BrandMaMat
 	localVarPath := localBasePath + "/open_api/v3.0/brand/ma/material/list/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.advertiserIds == nil {

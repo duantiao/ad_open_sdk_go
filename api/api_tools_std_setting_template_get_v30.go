@@ -16,7 +16,8 @@ import (
 	"net/url"
 
 	"github.com/oceanengine/ad_open_sdk_go/config"
-	. "github.com/oceanengine/ad_open_sdk_go/models"
+
+	"github.com/oceanengine/ad_open_sdk_go/models"
 )
 
 // ToolsStdSettingTemplateGetV30ApiService ToolsStdSettingTemplateGetV30Api service
@@ -25,48 +26,48 @@ type ToolsStdSettingTemplateGetV30ApiService service
 type ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest struct {
 	ctx                    context.Context
 	ApiService             *ToolsStdSettingTemplateGetV30ApiService
-	dataset                *ToolsStdSettingTemplateGetV30Dataset
-	adType                 *ToolsStdSettingTemplateGetV30AdType
-	landingType            *ToolsStdSettingTemplateGetV30LandingType
-	marketingGoal          *ToolsStdSettingTemplateGetV30MarketingGoal
-	templateDeliveryMedium *ToolsStdSettingTemplateGetV30TemplateDeliveryMedium
+	dataset                *models.ToolsStdSettingTemplateGetV30Dataset
+	adType                 *models.ToolsStdSettingTemplateGetV30AdType
+	landingType            *models.ToolsStdSettingTemplateGetV30LandingType
+	marketingGoal          *models.ToolsStdSettingTemplateGetV30MarketingGoal
+	templateDeliveryMedium *models.ToolsStdSettingTemplateGetV30TemplateDeliveryMedium
 	advertiserId           *int64
-	externalAction         *ToolsStdSettingTemplateGetV30ExternalAction
+	externalAction         *models.ToolsStdSettingTemplateGetV30ExternalAction
 	allowNoDeep            *bool
-	deepExternalAction     *ToolsStdSettingTemplateGetV30DeepExternalAction
-	deepBidType            *ToolsStdSettingTemplateGetV30DeepBidType
-	confirmedFields        *[]*ToolsStdSettingTemplateGetV30ConfirmedFieldsInner
-	availableGoals         *[]*ToolsStdSettingTemplateGetV30AvailableGoalsInner
+	deepExternalAction     *models.ToolsStdSettingTemplateGetV30DeepExternalAction
+	deepBidType            *models.ToolsStdSettingTemplateGetV30DeepBidType
+	confirmedFields        *[]*models.ToolsStdSettingTemplateGetV30ConfirmedFieldsInner
+	availableGoals         *[]*models.ToolsStdSettingTemplateGetV30AvailableGoalsInner
 	limit                  *int32
 	cursor                 *string
 }
 
 // 模板数据集：BASE 为基础模板，FULL 为完整模板。
-func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) Dataset(dataset ToolsStdSettingTemplateGetV30Dataset) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
+func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) Dataset(dataset models.ToolsStdSettingTemplateGetV30Dataset) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
 	r.dataset = &dataset
 	return r
 }
 
 // 广告类型，例如 ALL。
-func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) AdType(adType ToolsStdSettingTemplateGetV30AdType) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
+func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) AdType(adType models.ToolsStdSettingTemplateGetV30AdType) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
 	r.adType = &adType
 	return r
 }
 
 // 推广目的，例如 APP。
-func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) LandingType(landingType ToolsStdSettingTemplateGetV30LandingType) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
+func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) LandingType(landingType models.ToolsStdSettingTemplateGetV30LandingType) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
 	r.landingType = &landingType
 	return r
 }
 
 // 营销目标，例如 VIDEO_AND_IMAGE。
-func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) MarketingGoal(marketingGoal ToolsStdSettingTemplateGetV30MarketingGoal) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
+func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) MarketingGoal(marketingGoal models.ToolsStdSettingTemplateGetV30MarketingGoal) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
 	r.marketingGoal = &marketingGoal
 	return r
 }
 
 // 投放载体，delivery_medium 与 multi_delivery_medium 必须且只能填写一个。
-func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) TemplateDeliveryMedium(templateDeliveryMedium ToolsStdSettingTemplateGetV30TemplateDeliveryMedium) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
+func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) TemplateDeliveryMedium(templateDeliveryMedium models.ToolsStdSettingTemplateGetV30TemplateDeliveryMedium) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
 	r.templateDeliveryMedium = &templateDeliveryMedium
 	return r
 }
@@ -78,7 +79,7 @@ func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) AdvertiserId(adverti
 }
 
 // 已确定的浅层转化目标；与 available_goals 至少提供一个。
-func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) ExternalAction(externalAction ToolsStdSettingTemplateGetV30ExternalAction) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
+func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) ExternalAction(externalAction models.ToolsStdSettingTemplateGetV30ExternalAction) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
 	r.externalAction = &externalAction
 	return r
 }
@@ -90,25 +91,25 @@ func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) AllowNoDeep(allowNoD
 }
 
 // 已确定的深度转化目标；allow_no_deep 为 true 时请省略本字段，否则未传时不限制。
-func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) DeepExternalAction(deepExternalAction ToolsStdSettingTemplateGetV30DeepExternalAction) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
+func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) DeepExternalAction(deepExternalAction models.ToolsStdSettingTemplateGetV30DeepExternalAction) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
 	r.deepExternalAction = &deepExternalAction
 	return r
 }
 
 // 已确定的深度出价方式，未传时不限制。
-func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) DeepBidType(deepBidType ToolsStdSettingTemplateGetV30DeepBidType) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
+func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) DeepBidType(deepBidType models.ToolsStdSettingTemplateGetV30DeepBidType) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
 	r.deepBidType = &deepBidType
 	return r
 }
 
 // 其他已确认的 Setting 字段，多个字段同时满足；固定查询条件使用对应独立参数。
-func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) ConfirmedFields(confirmedFields []*ToolsStdSettingTemplateGetV30ConfirmedFieldsInner) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
+func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) ConfirmedFields(confirmedFields []*models.ToolsStdSettingTemplateGetV30ConfirmedFieldsInner) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
 	r.confirmedFields = &confirmedFields
 	return r
 }
 
 // 允许的转化目标组合，与 external_action 至少提供一个。
-func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) AvailableGoals(availableGoals []*ToolsStdSettingTemplateGetV30AvailableGoalsInner) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
+func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) AvailableGoals(availableGoals []*models.ToolsStdSettingTemplateGetV30AvailableGoalsInner) *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest {
 	r.availableGoals = &availableGoals
 	return r
 }
@@ -125,7 +126,7 @@ func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) Cursor(cursor string
 	return r
 }
 
-func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) Execute() (*ToolsStdSettingTemplateGetV30Response, *http.Response, error) {
+func (r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) Execute() (*models.ToolsStdSettingTemplateGetV30Response, *http.Response, error) {
 	return r.ApiService.getExecute(r)
 }
 
@@ -159,12 +160,12 @@ func (a *ToolsStdSettingTemplateGetV30ApiService) Get(ctx context.Context) *ApiO
 // Execute executes the request
 //
 //	@return ToolsStdSettingTemplateGetV30Response
-func (a *ToolsStdSettingTemplateGetV30ApiService) getExecute(r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) (*ToolsStdSettingTemplateGetV30Response, *http.Response, error) {
+func (a *ToolsStdSettingTemplateGetV30ApiService) getExecute(r *ApiOpenApiV30ToolsStdSettingTemplateGetGetRequest) (*models.ToolsStdSettingTemplateGetV30Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           map[string]*FormFileInfo
-		localVarReturnValue *ToolsStdSettingTemplateGetV30Response
+		formFiles           map[string]*models.FormFileInfo
+		localVarReturnValue *models.ToolsStdSettingTemplateGetV30Response
 	)
 
 	r.ctx = a.client.prepareCtx(r.ctx)
@@ -174,7 +175,7 @@ func (a *ToolsStdSettingTemplateGetV30ApiService) getExecute(r *ApiOpenApiV30Too
 	localVarPath := localBasePath + "/open_api/v3.0/tools/std_setting_template/get/"
 
 	localVarHeaderParams := make(map[string]string)
-	formFiles = make(map[string]*FormFileInfo)
+	formFiles = make(map[string]*models.FormFileInfo)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.dataset == nil {
